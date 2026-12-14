@@ -4,8 +4,8 @@ import CtaMinicurso from "@/components/minicurso/CtaMinicurso";
 import { metaMinicurso, minicursos, precioMinicurso } from "@/lib/minicursos";
 
 /**
- * Inscripción: los módulos que se venden por separado, con su botón de pago
- * directo a Hotmart, para que desde esta página se pueda comprar cualquier opción.
+ * Inscripción, arriba: los módulos de $45 que se venden por separado, con su
+ * botón de pago directo a Hotmart. Abajo va el curso completo (CursoCompleto).
  */
 export default function MinicursosCompra() {
   const precio = `${precioMinicurso()} USD`;
@@ -15,24 +15,27 @@ export default function MinicursosCompra() {
       id="minicursos"
       aria-labelledby="minicursos-titulo"
       data-cursor="purple"
-      className="scroll-mt-6 border-t-[1.5px] border-dashed border-ink/40 px-5 lg:px-14 pt-12 lg:pt-20 pb-12 lg:pb-24 flex flex-col gap-8 lg:gap-12"
+      className="scroll-mt-6 px-5 lg:px-14 pt-8 lg:pt-16 pb-12 lg:pb-20 flex flex-col gap-8 lg:gap-12"
     >
       <header className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
         <div className="flex flex-col gap-3">
           <p className="font-narrow font-bold text-xs lg:text-[13px] tracking-[0.22em] text-purple">
-            O TOMA UN MÓDULO POR SEPARADO
+            TOMA UN MÓDULO POR SEPARADO
           </p>
-          <h2 id="minicursos-titulo" className="leading-none">
-            <span className="block font-serif-d text-ink text-[34px] lg:text-[52px]">
+          <h1 id="minicursos-titulo" className="leading-none">
+            <span className="block font-serif-d text-ink text-[38px] lg:text-[60px]">
               ¿Solo necesitas
             </span>
-            <span className="block font-script text-purple text-[34px] lg:text-[52px] leading-[1.15]">
+            <span className="block font-script text-purple text-[38px] lg:text-[60px] leading-[1.15]">
               una parte?
             </span>
-          </h2>
+          </h1>
         </div>
         <p className="max-w-[420px] text-[15px] lg:text-base leading-[1.55] text-muted">
-          Cada módulo cuesta {precio}. Elige el que necesitas y paga directo en Hotmart.
+          Cada módulo cuesta {precio}. Elige el que necesitas y paga directo en Hotmart.{" "}
+          <a href="#curso-completo" className="font-semibold text-ink underline underline-offset-4 hover:text-purple transition-colors">
+            ¿Lo quieres todo? Ve el curso completo ↓
+          </a>
         </p>
       </header>
 

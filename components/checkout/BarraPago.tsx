@@ -12,21 +12,26 @@ export default function BarraPago({
   precio = `$${PRECIO} USD`,
   detalle = <span className="line-through">antes ${PRECIO_REGULAR}</span>,
   children,
+  soloDespues = false,
 }: {
   precio?: string;
   detalle?: ReactNode;
   /** Botón de pago; por defecto, el del curso completo. */
   children?: ReactNode;
+  /** Solo aparece ya que pasaste la tarjeta de orden, no antes de llegar a ella. */
+  soloDespues?: boolean;
 }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const orden = document.getElementById("orden-movil");
     if (!orden) return;
-    const io = new IntersectionObserver(([e]) => setVisible(!e.isIntersecting));
+    const io = new IntersectionObserver(([e]) =>
+      setVisible(!e.isIntersecting && (!soloDespues || e.boundingClientRect.top < 0)),
+    );
     io.observe(orden);
     return () => io.disconnect();
-  }, []);
+  }, [soloDespues]);
 
   return (
     <div
