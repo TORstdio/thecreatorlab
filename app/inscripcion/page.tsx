@@ -5,8 +5,10 @@ import Cursor from "@/components/Cursor";
 import TermsModal from "@/components/TermsModal";
 import BarraPago from "@/components/checkout/BarraPago";
 import { ComoFunciona, Garantias, InstructoresAvatares } from "@/components/checkout/Confianza";
+import MinicursosCompra from "@/components/checkout/MinicursosCompra";
 import { OrdenDesktop, OrdenMovil } from "@/components/checkout/Orden";
 import { TemarioAcordeon, TemarioLista } from "@/components/checkout/Temario";
+import { precioMinicurso } from "@/lib/minicursos";
 import logo from "@/public/logo-creator-lab.png";
 
 export const metadata: Metadata = {
@@ -17,6 +19,17 @@ export const metadata: Metadata = {
 };
 
 const chips = ["7 MÓDULOS", "17 CLASES", "2 CREATOR TALKS", "100% ONLINE · A TU RITMO"];
+
+function LinkMinicursos({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href="#minicursos"
+      className={`block rounded-[14px] border-[1.5px] border-dashed border-ink px-4 py-3 text-center text-sm font-semibold text-ink hover:bg-butter transition-colors ${className}`}
+    >
+      ¿Solo necesitas una parte? Módulos por separado a {precioMinicurso()} USD ↓
+    </a>
+  );
+}
 
 export default function Inscripcion() {
   return (
@@ -44,6 +57,7 @@ export default function Inscripcion() {
       <main data-cursor="purple" className="grow pb-24 lg:pb-0">
         <div className="lg:hidden px-4 pt-5">
           <OrdenMovil />
+          <LinkMinicursos className="mt-3" />
         </div>
 
         <div className="px-5 lg:px-14 pt-8 lg:pt-16 pb-8 lg:pb-20 lg:grid lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16 lg:items-start">
@@ -78,14 +92,17 @@ export default function Inscripcion() {
           </section>
 
           <aside className="mt-8 lg:mt-0 lg:sticky lg:top-8 flex flex-col gap-[22px]">
-            <div className="hidden lg:block">
+            <div className="hidden lg:flex flex-col gap-3">
               <OrdenDesktop />
+              <LinkMinicursos />
             </div>
             <Garantias />
             <ComoFunciona />
             <InstructoresAvatares />
           </aside>
         </div>
+
+        <MinicursosCompra />
       </main>
 
       <footer className="border-t border-ink/15 px-5 lg:px-14 py-6 flex flex-col lg:flex-row items-center justify-between gap-3 font-narrow font-semibold text-xs tracking-[0.08em] uppercase text-muted">
